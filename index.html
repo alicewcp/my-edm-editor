@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>我的 EDM 編輯器</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="editor-side">
+            <div class="tabs">
+                <button onclick="switchTab('content')">Content</button>
+                <button onclick="switchTab('html')">HTML Editor</button>
+            </div>
+            
+            <div id="content-editor-container" class="tab-content">
+                <div id="quill-editor"></div>
+            </div>
+            
+            <div id="html-editor-container" class="tab-content" style="display:none;">
+                <textarea id="html-raw-input" placeholder="在這裡輸入 HTML 代碼..."></textarea>
+            </div>
+        </div>
+
+        <div class="preview-side">
+            <div class="preview-header">
+                <span>預覽畫面</span>
+                <select onchange="resizePreview(this.value)">
+                    <option value="100%">Desktop</option>
+                    <option value="375px">Mobile</option>
+                </select>
+            </div>
+            <iframe id="preview-iframe"></iframe>
+        </div>
+    </div>
+
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
